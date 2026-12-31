@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'office_finder_screen.dart';
+import 'village_development_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -74,6 +75,23 @@ class DashboardScreen extends StatelessWidget {
               ),
               title: const Text('Government Office Finder', style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: const Text('Panchayat, BDO, District & e-Sevai centres with directions'),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const VillageDevelopmentScreen(),
+                ),
+              ),
+              leading: CircleAvatar(
+                backgroundColor: colors.tertiaryContainer,
+                child: Icon(Icons.groups_outlined, color: colors.onTertiaryContainer),
+              ),
+              title: const Text('Village Development & Gram Sabha', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Public projects, assets, plans & meeting companion'),
               trailing: const Icon(Icons.chevron_right),
             ),
           ),
