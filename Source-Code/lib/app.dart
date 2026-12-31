@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/document_scanner_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'theme/app_theme.dart';
@@ -22,6 +23,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
     final destinations = <Widget>[
       DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
       const CalculatorScreen(),
+      const DocumentScannerScreen(),
       const HistoryScreen(),
       const GuideScreen(),
     ];
@@ -40,6 +42,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
+            NavigationDestination(icon: Icon(Icons.document_scanner_outlined), selectedIcon: Icon(Icons.document_scanner), label: 'Scanner'),
             NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
             NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
           ],
