@@ -20,13 +20,14 @@ import { AppBadge, AppCard, AppInput, ScreenHeader } from '../components';
 import { ServiceDetailCard } from '../components/ServiceDetailCard';
 import { TutorialCard } from '../components/TutorialCard';
 import { DocumentReadinessCard } from '../components/DocumentReadinessCard';
+import { LetterGeneratorPanel } from '../components/LetterGeneratorPanel';
 import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
 import { READINESS_CHECKLISTS } from '../data/readinessChecklists';
 import { matchesSmartSearch } from '../utils/smartSearch';
 import { SEARCH_SUGGESTIONS } from '../utils/searchSynonyms';
 import { radii, spacing } from '../theme/colors';
 
-type ExplorerMode = 'services' | 'guides' | 'tutorials' | 'readiness';
+type ExplorerMode = 'services' | 'guides' | 'tutorials' | 'readiness' | 'letters';
 
 export const ServicesScreen: React.FC = () => {
   const { colors } = useTheme();
@@ -107,8 +108,19 @@ export const ServicesScreen: React.FC = () => {
               mode === 'readiness' && { backgroundColor: colors.primary },
             ]}
           >
-            <Text style={{ color: mode === 'readiness' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 12 }}>
+            <Text style={{ color: mode === 'readiness' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 11 }}>
               Docs
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setMode('letters')}
+            style={[
+              styles.segmentBtn,
+              mode === 'letters' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'letters' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 11 }}>
+              Letters
             </Text>
           </TouchableOpacity>
         </View>
@@ -173,6 +185,8 @@ export const ServicesScreen: React.FC = () => {
               />
             ))}
           </>
+        ) : mode === 'letters' ? (
+          <LetterGeneratorPanel />
         ) : mode === 'readiness' ? (
           <>
             {READINESS_CHECKLISTS.map((checklist) => (
