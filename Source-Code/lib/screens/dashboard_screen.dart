@@ -5,6 +5,7 @@ import 'admin_dashboard_screen.dart';
 import 'learning_academy_screen.dart';
 import 'office_finder_screen.dart';
 import 'offline_family_screen.dart';
+import 'smart_journey_screen.dart';
 import 'village_development_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -164,6 +165,23 @@ class DashboardScreen extends StatelessWidget {
               ),
               title: const Text('Admin Dashboard', style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: const Text('Manage guides, schemes, translations, verification & analytics'),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SmartJourneyScreen(),
+                ),
+              ),
+              leading: CircleAvatar(
+                backgroundColor: colors.primaryContainer,
+                child: Icon(Icons.route_outlined, color: colors.onPrimaryContainer),
+              ),
+              title: const Text('Smart Service Journey', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Readiness score, info freshness, office routing & duplicate check'),
               trailing: const Icon(Icons.chevron_right),
             ),
           ),
