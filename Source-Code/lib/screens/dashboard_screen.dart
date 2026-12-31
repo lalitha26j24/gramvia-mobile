@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'accessibility_settings_screen.dart';
 import 'learning_academy_screen.dart';
 import 'office_finder_screen.dart';
 import 'offline_family_screen.dart';
@@ -128,6 +129,23 @@ class DashboardScreen extends StatelessWidget {
               ),
               title: const Text('Offline & Family Mode', style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: const Text('Offline guides, schemes, drafts, sync & family profiles'),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const AccessibilitySettingsScreen(),
+                ),
+              ),
+              leading: CircleAvatar(
+                backgroundColor: colors.tertiaryContainer,
+                child: Icon(Icons.accessibility_new, color: colors.onTertiaryContainer),
+              ),
+              title: const Text('Accessibility & Performance', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Large text, high contrast, screen reader & data saver'),
               trailing: const Icon(Icons.chevron_right),
             ),
           ),
