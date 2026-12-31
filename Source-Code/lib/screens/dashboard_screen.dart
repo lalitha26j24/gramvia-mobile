@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'office_finder_screen.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
     super.key,
@@ -58,6 +60,23 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const OfficeFinderScreen(),
+                ),
+              ),
+              leading: CircleAvatar(
+                backgroundColor: colors.primaryContainer,
+                child: Icon(Icons.account_balance_outlined, color: colors.onPrimaryContainer),
+              ),
+              title: const Text('Government Office Finder', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Panchayat, BDO, District & e-Sevai centres with directions'),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
         ],
       ),
     );
