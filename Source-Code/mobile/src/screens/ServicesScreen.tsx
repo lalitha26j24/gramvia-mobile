@@ -19,12 +19,14 @@ import { GovServiceCategory } from '../types/governmentServices';
 import { AppBadge, AppCard, AppInput, ScreenHeader } from '../components';
 import { ServiceDetailCard } from '../components/ServiceDetailCard';
 import { TutorialCard } from '../components/TutorialCard';
+import { DocumentReadinessCard } from '../components/DocumentReadinessCard';
 import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
+import { READINESS_CHECKLISTS } from '../data/readinessChecklists';
 import { matchesSmartSearch } from '../utils/smartSearch';
 import { SEARCH_SUGGESTIONS } from '../utils/searchSynonyms';
 import { radii, spacing } from '../theme/colors';
 
-type ExplorerMode = 'services' | 'guides' | 'tutorials';
+type ExplorerMode = 'services' | 'guides' | 'tutorials' | 'readiness';
 
 export const ServicesScreen: React.FC = () => {
   const { colors } = useTheme();
@@ -94,8 +96,19 @@ export const ServicesScreen: React.FC = () => {
               mode === 'tutorials' && { backgroundColor: colors.primary },
             ]}
           >
-            <Text style={{ color: mode === 'tutorials' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
+            <Text style={{ color: mode === 'tutorials' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 12 }}>
               Tutorials
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setMode('readiness')}
+            style={[
+              styles.segmentBtn,
+              mode === 'readiness' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'readiness' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 12 }}>
+              Docs
             </Text>
           </TouchableOpacity>
         </View>
@@ -158,6 +171,12 @@ export const ServicesScreen: React.FC = () => {
                 expanded={expandedId === service.id}
                 onToggle={() => setExpandedId(expandedId === service.id ? null : service.id)}
               />
+            ))}
+          </>
+        ) : mode === 'readiness' ? (
+          <>
+            {READINESS_CHECKLISTS.map((checklist) => (
+              <DocumentReadinessCard key={checklist.id} checklist={checklist} />
             ))}
           </>
         ) : mode === 'tutorials' ? (
