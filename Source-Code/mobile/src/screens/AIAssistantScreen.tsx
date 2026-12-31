@@ -15,6 +15,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { AI_QUICK_PROMPTS, generateAssistantReply } from '../services/aiAssistant';
 import { ChatMessage } from '../types/aiChat';
 import { AppBadge, AppInput, ScreenHeader } from '../components';
+import { ReadAloudButton, VoiceSearchButton } from '../components/VoiceControls';
 import { radii, spacing } from '../theme/colors';
 
 export const AIAssistantScreen: React.FC = () => {
@@ -118,6 +119,8 @@ export const AIAssistantScreen: React.FC = () => {
                 </View>
               ) : null}
 
+              {!isUser ? <ReadAloudButton text={msg.text} /> : null}
+
               <Text style={[styles.time, { color: isUser ? '#D7F3E7' : colors.textMuted }]}>
                 {msg.timestamp}
               </Text>
@@ -135,6 +138,7 @@ export const AIAssistantScreen: React.FC = () => {
             onSubmitEditing={() => sendMessage(input)}
           />
         </View>
+        <VoiceSearchButton onTranscript={(text) => setInput(text)} />
         <TouchableOpacity
           onPress={() => sendMessage(input)}
           style={[styles.sendBtn, { backgroundColor: colors.primary }]}

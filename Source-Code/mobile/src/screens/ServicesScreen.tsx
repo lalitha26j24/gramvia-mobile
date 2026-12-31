@@ -22,6 +22,7 @@ import { TutorialCard } from '../components/TutorialCard';
 import { DocumentReadinessCard } from '../components/DocumentReadinessCard';
 import { LetterGeneratorPanel } from '../components/LetterGeneratorPanel';
 import { SchemeFinderPanel } from '../components/SchemeFinderPanel';
+import { ReadAloudButton, VoiceSearchButton } from '../components/VoiceControls';
 import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
 import { READINESS_CHECKLISTS } from '../data/readinessChecklists';
 import { matchesSmartSearch } from '../utils/smartSearch';
@@ -137,15 +138,20 @@ export const ServicesScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
-        <AppInput
-          placeholder={
-            mode === 'services'
-              ? 'Search certificate, patta, pension, குடிநீர்...'
-              : 'Search tax, water, MGNREGA, குடிநீர்...'
-          }
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-        />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <View style={{ flex: 1 }}>
+            <AppInput
+              placeholder={
+                mode === 'services'
+                  ? 'Search certificate, patta, pension, குடிநீர்...'
+                  : 'Search tax, water, MGNREGA, குடிநீர்...'
+              }
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+          </View>
+          <VoiceSearchButton onTranscript={(text) => setSearchQuery(text)} />
+        </View>
 
         {!searchQuery.trim() ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
@@ -290,6 +296,7 @@ export const ServicesScreen: React.FC = () => {
                       <Text style={[styles.authority, { color: colors.primary }]}>
                         Authority: {guide.authority}
                       </Text>
+                      <ReadAloudButton text={`${guide.title[language]}. ${guide.summary[language]}`} />
                     </View>
                   ) : null}
                 </AppCard>
