@@ -10,128 +10,211 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { GUIDE_CATEGORIES, PANCHAYAT_GUIDES } from '../data/panchayatGuides';
+import {
+  GOV_SERVICE_CATEGORIES,
+  GOVERNMENT_SERVICES,
+} from '../data/governmentServices';
 import { GuideCategory } from '../types/guides';
+import { GovServiceCategory } from '../types/governmentServices';
 import { AppBadge, AppCard, AppInput, ScreenHeader } from '../components';
+import { ServiceDetailCard } from '../components/ServiceDetailCard';
 import { radii, spacing } from '../theme/colors';
+
+type ExplorerMode = 'services' | 'guides';
 
 export const ServicesScreen: React.FC = () => {
   const { colors } = useTheme();
   const { language, t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<GuideCategory | 'all'>('all');
+  const [mode, setMode] = useState<ExplorerMode>('services');
+  const [selectedGuideCat, setSelectedGuideCat] = useState<GuideCategory | 'all'>('all');
+  const [selectedServiceCat, setSelectedServiceCat] = useState<GovServiceCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedId, setExpandedId] = useState<string | null>(PANCHAYAT_GUIDES[0].id);
+  const [expandedId, setExpandedId] = useState<string | null>(GOVERNMENT_SERVICES[0].id);
+
+  const filteredServices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return GOVERNMENT_SERVICES.filter((srv) => {
+      const matchesCat = selectedServiceCat === 'all' || srv.category === selectedServiceCat;
+      const matchesQuery =
+        !q ||
+        srv.title[language].toLowerCase().includes(q) ||
+        srv.summary[language].toLowerCase().includes(q) ||
+        srv.title.en.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [language, searchQuery, selectedServiceCat]);
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return PANCHAYAT_GUIDES.filter((guide) => {
-      const matchesCategory =
-        selectedCategory === 'all' || guide.category === selectedCategory;
+      const matchesCat = selectedGuideCat === 'all' || guide.category === selectedGuideCat;
       const matchesQuery =
         !q ||
         guide.title[language].toLowerCase().includes(q) ||
         guide.summary[language].toLowerCase().includes(q) ||
         guide.title.en.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
+      return matchesCat && matchesQuery;
     });
-  }, [language, searchQuery, selectedCategory]);
+  }, [language, searchQuery, selectedGuideCat]);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <ScreenHeader title={t.services.title} subtitle={t.services.subtitle} />
       <ScrollView contentContainerStyle={styles.content}>
+        <View style={[styles.segmentWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <TouchableOpacity
+            onPress={() => {
+              setMode('services');
+              setExpandedId(GOVERNMENT_SERVICES[0].id);
+            }}
+            style={[
+              styles.segmentBtn,
+              mode === 'services' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'services' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
+              Gov Services
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              setMode('guides');
+              setExpandedId(PANCHAYAT_GUIDES[0].id);
+            }}
+            style={[
+              styles.segmentBtn,
+              mode === 'guides' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'guides' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
+              Panchayat Guides
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         <AppInput
-          placeholder="Search certificates, tax, MGNREGA, water..."
+          placeholder={
+            mode === 'services'
+              ? 'Search certificate, patta, pension, PMAY...'
+              : 'Search tax, water, MGNREGA, sanitation...'
+          }
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
 
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipRow}
-        >
-          {GUIDE_CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <TouchableOpacity
-                key={cat.id}
-                onPress={() => setSelectedCategory(cat.id)}
-                style={[
-                  styles.chip,
-                  {
-                    backgroundColor: active ? colors.primary : colors.surface,
-                    borderColor: active ? colors.primary : colors.border,
-                  },
-                ]}
-              >
-                <Text style={{ color: active ? '#FFFFFF' : colors.text, fontWeight: '600', fontSize: 12 }}>
-                  {cat.label[language]}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
-
-        {filteredGuides.map((guide) => {
-          const isOpen = expandedId === guide.id;
-          return (
-            <AppCard key={guide.id} variant="elevated" style={styles.guideCard}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => setExpandedId(isOpen ? null : guide.id)}
-                style={styles.guideHeader}
-              >
-                <View style={styles.guideTitleBlock}>
-                  <View style={styles.badgeRow}>
-                    {guide.verified ? <AppBadge label="Verified Guide" tone="success" /> : null}
-                    <AppBadge label={guide.timeline} tone="secondary" />
-                  </View>
-                  <Text style={[styles.guideTitle, { color: colors.text }]}>
-                    {guide.title[language]}
-                  </Text>
-                  <Text style={[styles.guideSummary, { color: colors.textMuted }]}>
-                    {guide.summary[language]}
-                  </Text>
-                </View>
-                <Ionicons
-                  name={isOpen ? 'chevron-up' : 'chevron-down'}
-                  size={20}
-                  color={colors.textMuted}
-                />
-              </TouchableOpacity>
-
-              {isOpen ? (
-                <View style={[styles.details, { borderTopColor: colors.border }]}>
-                  <Text style={[styles.subHeading, { color: colors.text }]}>Documents Needed</Text>
-                  {guide.documents.map((doc) => (
-                    <Text key={doc} style={[styles.bullet, { color: colors.textMuted }]}>
-                      • {doc}
+        {mode === 'services' ? (
+          <>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+              {GOV_SERVICE_CATEGORIES.map((cat) => {
+                const active = selectedServiceCat === cat.id;
+                return (
+                  <TouchableOpacity
+                    key={cat.id}
+                    onPress={() => setSelectedServiceCat(cat.id)}
+                    style={[
+                      styles.chip,
+                      {
+                        backgroundColor: active ? colors.secondary : colors.surface,
+                        borderColor: active ? colors.secondary : colors.border,
+                      },
+                    ]}
+                  >
+                    <Text style={{ color: active ? '#FFFFFF' : colors.text, fontWeight: '600', fontSize: 12 }}>
+                      {cat.label[language]}
                     </Text>
-                  ))}
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
 
-                  <Text style={[styles.subHeading, { color: colors.text, marginTop: spacing.sm }]}>
-                    Step-by-Step Process
-                  </Text>
-                  {guide.steps.map((step, i) => (
-                    <Text key={step} style={[styles.bullet, { color: colors.textMuted }]}>
-                      {i + 1}. {step}
+            {filteredServices.map((service) => (
+              <ServiceDetailCard
+                key={service.id}
+                service={service}
+                expanded={expandedId === service.id}
+                onToggle={() => setExpandedId(expandedId === service.id ? null : service.id)}
+              />
+            ))}
+          </>
+        ) : (
+          <>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+              {GUIDE_CATEGORIES.map((cat) => {
+                const active = selectedGuideCat === cat.id;
+                return (
+                  <TouchableOpacity
+                    key={cat.id}
+                    onPress={() => setSelectedGuideCat(cat.id)}
+                    style={[
+                      styles.chip,
+                      {
+                        backgroundColor: active ? colors.primary : colors.surface,
+                        borderColor: active ? colors.primary : colors.border,
+                      },
+                    ]}
+                  >
+                    <Text style={{ color: active ? '#FFFFFF' : colors.text, fontWeight: '600', fontSize: 12 }}>
+                      {cat.label[language]}
                     </Text>
-                  ))}
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
 
-                  <Text style={[styles.authority, { color: colors.primary }]}>
-                    Authority: {guide.authority}
-                  </Text>
-                </View>
-              ) : null}
-            </AppCard>
-          );
-        })}
+            {filteredGuides.map((guide) => {
+              const isOpen = expandedId === guide.id;
+              return (
+                <AppCard key={guide.id} variant="elevated" style={styles.guideCard}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => setExpandedId(isOpen ? null : guide.id)}
+                    style={styles.guideHeader}
+                  >
+                    <View style={styles.guideTitleBlock}>
+                      <View style={styles.badgeRow}>
+                        {guide.verified ? <AppBadge label="Verified Guide" tone="success" /> : null}
+                        <AppBadge label={guide.timeline} tone="secondary" />
+                      </View>
+                      <Text style={[styles.guideTitle, { color: colors.text }]}>
+                        {guide.title[language]}
+                      </Text>
+                      <Text style={[styles.guideSummary, { color: colors.textMuted }]}>
+                        {guide.summary[language]}
+                      </Text>
+                    </View>
+                    <Ionicons
+                      name={isOpen ? 'chevron-up' : 'chevron-down'}
+                      size={20}
+                      color={colors.textMuted}
+                    />
+                  </TouchableOpacity>
 
-        {filteredGuides.length === 0 ? (
-          <Text style={[styles.empty, { color: colors.textMuted }]}>
-            No guides match your search.
-          </Text>
-        ) : null}
+                  {isOpen ? (
+                    <View style={[styles.details, { borderTopColor: colors.border }]}>
+                      <Text style={[styles.subHeading, { color: colors.text }]}>Documents Needed</Text>
+                      {guide.documents.map((doc) => (
+                        <Text key={doc} style={[styles.bullet, { color: colors.textMuted }]}>
+                          • {doc}
+                        </Text>
+                      ))}
+                      <Text style={[styles.subHeading, { color: colors.text, marginTop: spacing.sm }]}>
+                        Step-by-Step Process
+                      </Text>
+                      {guide.steps.map((step, i) => (
+                        <Text key={step} style={[styles.bullet, { color: colors.textMuted }]}>
+                          {i + 1}. {step}
+                        </Text>
+                      ))}
+                      <Text style={[styles.authority, { color: colors.primary }]}>
+                        Authority: {guide.authority}
+                      </Text>
+                    </View>
+                  ) : null}
+                </AppCard>
+              );
+            })}
+          </>
+        )}
       </ScrollView>
     </View>
   );
@@ -139,7 +222,20 @@ export const ServicesScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.md },
+  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl },
+  segmentWrap: {
+    flexDirection: 'row',
+    padding: 4,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    gap: 4,
+  },
+  segmentBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: radii.sm,
+    alignItems: 'center',
+  },
   chipRow: { gap: spacing.sm, paddingVertical: 4 },
   chip: {
     paddingHorizontal: 14,
@@ -167,5 +263,4 @@ const styles = StyleSheet.create({
   subHeading: { fontSize: 13, fontWeight: '700' },
   bullet: { fontSize: 13, lineHeight: 19 },
   authority: { fontSize: 12, fontWeight: '700', marginTop: spacing.sm },
-  empty: { textAlign: 'center', marginTop: spacing.xl, fontSize: 14 },
 });
