@@ -22,4 +22,15 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
         ),
       );
+  static ThemeData get highContrastLight => ThemeData(
+        useMaterial3: true,
+        colorScheme: const ColorScheme.highContrastLight(),
+        visualDensity: VisualDensity.comfortable,
+      );
+
+  static ThemeData get highContrastDark => ThemeData(
+        useMaterial3: true,
+        colorScheme: const ColorScheme.highContrastDark(),
+        visualDensity: VisualDensity.comfortable,
+      );
 }
