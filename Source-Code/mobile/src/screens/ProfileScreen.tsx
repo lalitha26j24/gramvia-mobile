@@ -1,9 +1,11 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useUser } from '../context/UserContext';
 import { getActiveRegion } from '../config/regions';
-import { ScreenHeader } from '../components/ScreenHeader';
+import { AppBadge, AppButton, AppCard, ScreenHeader } from '../components';
 import { LanguageCode } from '../types';
 import { radii, spacing } from '../theme/colors';
 
@@ -16,13 +18,32 @@ const LANGUAGES: { code: LanguageCode; label: string }[] = [
 export const ProfileScreen: React.FC = () => {
   const { colors, isDark, setMode } = useTheme();
   const { language, setLanguage, t } = useLanguage();
-  const region = getActiveRegion('TN');
+  const { isGuest, profile, resetOnboarding } = useUser();
+  const region = getActiveRegion(profile.stateCode);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <ScreenHeader title={t.profile.title} subtitle={t.profile.subtitle} />
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <AppCard variant="elevated" style={styles.profileCard}>
+          <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
+            <Ionicons name="person" size={28} color="#FFFFFF" />
+          </View>
+          <View style={styles.profileInfo}>
+            <Text style={[styles.profileName, { color: colors.text }]}>
+              {isGuest || !profile.name ? 'Guest Citizen' : profile.name}
+            </Text>
+            <AppBadge
+              label={isGuest ? 'Guest Access' : 'Verified Profile'}
+              tone={isGuest ? 'warning' : 'success'}
+            />
+            {profile.phone ? (
+              <Text style={[styles.metaText, { color: colors.textMuted }]}>{profile.phone}</Text>
+            ) : null}
+          </View>
+        </AppCard>
+
+        <AppCard style={styles.card}>
           <Text style={[styles.label, { color: colors.text }]}>{t.common.language}</Text>
           <View style={styles.pillRow}>
             {LANGUAGES.map((item) => {
@@ -46,9 +67,9 @@ export const ProfileScreen: React.FC = () => {
               );
             })}
           </View>
-        </View>
+        </AppCard>
 
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <AppCard style={styles.card}>
           <Text style={[styles.label, { color: colors.text }]}>{t.common.theme}</Text>
           <View style={styles.pillRow}>
             <TouchableOpacity
@@ -80,14 +101,25 @@ export const ProfileScreen: React.FC = () => {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </AppCard>
 
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <AppCard style={styles.card}>
           <Text style={[styles.label, { color: colors.text }]}>{t.profile.region}</Text>
           <Text style={[styles.regionValue, { color: colors.primary }]}>
-            {region.name[language]} • {region.localBodyTerm[language]}
+            {region.name[language]} • {profile.district}
+            {profile.panchayat ? ` • ${profile.panchayat}` : ''}
           </Text>
-        </View>
+          <Text style={[styles.metaText, { color: colors.textMuted }]}>
+            {region.localBodyTerm[language]}
+          </Text>
+        </AppCard>
+
+        <AppButton
+          label="Edit Onboarding / Location"
+          variant="outline"
+          icon="settings-outline"
+          onPress={resetOnboarding}
+        />
       </ScrollView>
     </View>
   );
@@ -96,12 +128,22 @@ export const ProfileScreen: React.FC = () => {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md },
-  card: {
-    borderRadius: radii.md,
-    borderWidth: 1,
-    padding: spacing.md,
-    gap: spacing.sm,
+  profileCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
   },
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: radii.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profileInfo: { flex: 1, gap: 4 },
+  profileName: { fontSize: 18, fontWeight: '800' },
+  metaText: { fontSize: 12 },
+  card: { gap: spacing.sm },
   label: { fontSize: 15, fontWeight: '700' },
   pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   pill: {
