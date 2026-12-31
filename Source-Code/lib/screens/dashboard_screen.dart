@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onCalculate});
+  const DashboardScreen({
+    super.key,
+    required this.onCalculate,
+    this.onReportIssue,
+  });
 
   final VoidCallback onCalculate;
+  final VoidCallback? onReportIssue;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +43,21 @@ class DashboardScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (onReportIssue != null) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                onTap: onReportIssue,
+                leading: CircleAvatar(
+                  backgroundColor: colors.secondaryContainer,
+                  child: Icon(Icons.report_problem_outlined, color: colors.onSecondaryContainer),
+                ),
+                title: const Text('Report a Village Issue', style: TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: const Text('Roads, water, drainage, streetlights, garbage & more'),
+                trailing: const Icon(Icons.chevron_right),
+              ),
+            ),
+          ],
         ],
       ),
     );
