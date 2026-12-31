@@ -1,6 +1,6 @@
-# Gramvia (RainWater Calculator)
+# Gramvia
 
-> **Making Local Governance Simple, Accessible, Transparent, and Citizen-Friendly.**
+> **Your Village. Your Rights. Your Digital Guide.**
 
 **Tech Stack:**
 - **Mobile Frontend:** Flutter (Dart `^3.14.3`), Material 3 (`material_ui`), `shared_preferences`
