@@ -1,167 +1,67 @@
-# <App Name>
+# Gramvia (RainWater Calculator)
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Making Local Governance Simple, Accessible, Transparent, and Citizen-Friendly.**
 
----
-
-## Description
-
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**Tech Stack:**
+- **Mobile Frontend:** Flutter (Dart `^3.14.3`), Material 3 (`material_ui`), `shared_preferences`
+- **Backend API:** Node.js, Express (`^4.19.2`), MongoDB (`mongoose ^8.4.1`), JWT (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`
+- **Testing:** `flutter_test` (Unit & Widget/UI tests), Node built-in test runner (`node --test`)
+- **Integrations (Authorized Gateways):** AI Assistant, Maps Directions, DigiLocker OAuth, BHASHINI Translation
 
 ---
 
-## Outcome
+## 2. App Details & Application ID
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+- **Application ID / Namespace:** `com.example.rainwater_calculator` (configured in `Source-Code/android/app/build.gradle.kts`)
+- **Package Name:** `rainwater_calculator` (configured in `Source-Code/pubspec.yaml`)
+- **Version:** `1.0.0+1`
+- **Target SDK / Java:** Flutter-managed `compileSdk`, `minSdk`, `targetSdk`, Java 17 / Kotlin JVM 17
+- **Overview:** Gramvia is a mobile citizen-governance and rainwater collection planning application built with a clean **Material 3** interface. It supports **system Light/Dark themes** as well as **High-Contrast Light/Dark themes**, configurable text scaling (`90%–150%`), reduced-animation mode for low-end Android devices, and responsive layouts across compact phones, standard phones, and tablets.
+- **Navigation:** Bottom `NavigationBar` with 6 primary destinations (**Home**, **Calculate**, **Scanner**, **Issues**, **Track**, **Guide**) plus quick-access cards on the **Dashboard** for **Office Finder**, **Village Development & Gram Sabha**, **Citizen Learning Academy**, **Offline & Family Mode**, **Accessibility & Performance**, **Admin Dashboard**, and **Smart Service Journey**.
 
 ---
 
-## Key Features
+## 3. Application Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
+- **Rainwater Calculator & Planner:** Estimate rainwater collection potential and browse calculation history and reference guides.
+- **Smart Document Scanner:** Camera scan frame overlay with flash and auto edge-detection toggles, OCR text extraction, rule-based document classification (`ID Card`, `Receipt`, `Certificate`, `Invoice`, `Letter`, `Other`) with confidence scores, editable preview modal, search/category/folder filtering, and encrypted local storage via `SharedPreferences`.
+- **Village Issue Reporting:** Submit civic complaints across **Roads**, **Water**, **Drainage**, **Streetlights**, **Garbage**, and **Infrastructure** with photo attachment metadata, ward selection, simulated GPS coordinates, auto-generated `GRM-YYYYMMDD-XXXX` reference IDs, filtering, and status advancement.
+- **Application Tracking:** Personal activity history, complaint/application status timelines, follow-up date pickers, reminders, timeliness indicators (`On Track`, `Due Soon`, `Overdue`, `Completed`), notification alerts, and explicit **Verified Official** vs **Local Record** badges.
+- **Government Office Finder:** Verified directory of **Panchayat**, **BDO**, **District Collectorate**, and **e-Sevai Centre** offices sorted by distance, with map preview banner, copyable phone/email/address details, available services, and Google Maps directions links.
+- **Village Development Explorer & Gram Sabha Companion:** View publicly sourced Panchayat projects, GPDP development plans, and public assets with completion progress bars and source attribution. Includes a Gram Sabha meeting agenda viewer and a local composer for saving citizen questions and suggestions.
+- **Citizen Learning Academy:** Interactive modules covering **Citizen Rights (RTI)**, **Gram Sabha**, **Digital Safety**, and step-by-step portal tutorials for **UMANG**, **e-Sevai**, **DigiLocker**, **MyGov**, and **CPGRAMS**, complete with quick quizzes and persistent completion tracking.
+- **Offline & Family Mode:** Separate family member profiles with preferred languages, offline guides/saved schemes/checklists, offline complaint drafts per profile, and a synchronization queue with **Sync Now** and last-sync timestamps.
+- **Accessibility & Performance:** Persistent app-wide controls for large text scaling (`90%–150%`), **High Contrast Mode**, **Enhanced Screen Reader Labels** (TalkBack `Semantics`), **Low-End Android Mode** (disables heavy animations), **Data Saver**, and responsive screen diagnostics.
+- **Admin Dashboard:** PIN-gated secure administration panel (demo PIN: `2026`) with content verification queue (`Verify` / `Flag` for guides, schemes, announcements, and translations), user feedback review, and live analytics KPIs.
+- **Smart Service Journey:** Guides citizens from a problem to the right government service and office, calculates an **Application Readiness Score**, flags **Government Information Freshness**, and detects potential **Duplicate Complaints** via token overlap.
+- **Backend REST API & Integrations:** Express + MongoDB server (`Source-Code/backend`) providing JWT authentication, role-based access control (`citizen`, `moderator`, `admin`), issue and content endpoints, and authorized gateway checks for AI, Maps, DigiLocker, and BHASHINI.
 
 ---
 
-## App Icon (Optional)
+## 4. End Users
 
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+- **Rural & Semi-Urban Citizens:** Residents accessing local governance services, schemes, certificates, rainwater planning, and civic issue reporting from mobile devices.
+- **Elderly Parents & Families:** Households benefiting from **Family Assistance Mode**, large text scaling, high-contrast themes, simplified navigation, and offline guides.
+- **Students & First-Time Digital Users:** Learners using the **Citizen Learning Academy** to understand RTI, Gram Sabha participation, digital safety, and portals like UMANG, e-Sevai, DigiLocker, MyGov, and CPGRAMS.
+- **Village Volunteers & Community Facilitators:** Helpers assisting multiple family members with document scanning, readiness checks, and draft complaints.
+- **Panchayat Clerks, Moderators & Admins:** Authorized staff verifying content, reviewing feedback, updating complaint statuses, and monitoring analytics via the **Admin Dashboard** and RBAC-protected backend APIs.
 
 ---
 
-## Latest Release & APK
+## 5. Technical Flow
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
-```
-
----
-
-## Getting Started (How to Run)
-
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
-
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
-cd Source-Code
-flutter pub get
-
-# 3. Run the app
-flutter run
-```
-
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
-```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+1. **App Launch & Theme Initialization:** `main.dart` launches `RainWaterApp` (`lib/app.dart`), which loads persisted preferences via `AccessibilityController` (text scale, high contrast, low-end mode, data saver, screen reader labels) and wraps the `MaterialApp` in `AnimatedBuilder` + `MediaQuery`.
+2. **Navigation & Dashboard Entry:** The user navigates through the 6-tab bottom `NavigationBar` (`IndexedStack` preserves tab state) or opens secondary feature screens (`OfficeFinderScreen`, `VillageDevelopmentScreen`, `LearningAcademyScreen`, `OfflineFamilyScreen`, `AccessibilitySettingsScreen`, `AdminDashboardScreen`, `SmartJourneyScreen`) from `DashboardScreen`.
+3. **Local Data & Offline Persistence:** Feature services (`DocumentScannerService`, `IssueReportingService`, `TrackingService`, `VillageDevelopmentService`, `AcademyService`, `OfflineFamilyService`) read/write JSON-serialized records to device storage via `SharedPreferences`. Draft complaints, checklists, saved schemes, and family profiles remain usable without internet connectivity.
+4. **Core Feature Actions:**
+   - **Scanning & Classification:** Capturing a scan triggers OCR extraction, rule-based classification with confidence scoring, encrypted local persistence, and preview editing.
+   - **Issue Reporting & Tracking:** Submitting a complaint generates a `GRM-YYYYMMDD-XXXX` reference ID with GPS coordinates and photo metadata. Tracked items compute timeliness (`On Track`, `Due Soon`, `Overdue`, `Completed`) and distinguish **Verified Official** records from **Local Records**.
+   - **Smart Journey & Readiness:** Checking off required documents updates the **Application Readiness Score**, verifies content freshness dates, and checks for duplicate complaint titles.
+5. **Authentication & Authorization:**
+   - **Client Admin Gate:** `AdminDashboardScreen` requires PIN verification (`AdminService.verifyPin`, demo PIN `2026`) before unlocking moderation and analytics tabs.
+   - **Backend Auth & RBAC:** `POST /api/auth/register` and `POST /api/auth/login` hash passwords with `bcryptjs` and issue signed JWTs. Protected routes enforce `authenticate` (`401` if missing/invalid) and `authorize(...roles)` (`403` if role lacks permission) for `citizen`, `moderator`, and `admin`.
+6. **Authorized External Integrations:** `/api/integrations/*` routes expose server-side gateways for **AI**, **Maps**, **DigiLocker**, and **BHASHINI**, checking environment credentials before responding and returning `503` when unconfigured so API keys are never exposed in the client app.
+7. **Verification & Release Build:**
+   - Run Flutter tests: `cd Source-Code && flutter test`
+   - Run backend auth/RBAC tests: `cd Source-Code/backend && node --test test/api.test.js`
+   - Build Android release APK: `cd Source-Code && flutter build apk --release`
