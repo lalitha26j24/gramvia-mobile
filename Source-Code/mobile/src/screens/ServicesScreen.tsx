@@ -20,6 +20,8 @@ import { AppBadge, AppCard, AppInput, ScreenHeader } from '../components';
 import { ServiceDetailCard } from '../components/ServiceDetailCard';
 import { TutorialCard } from '../components/TutorialCard';
 import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
+import { matchesSmartSearch } from '../utils/smartSearch';
+import { SEARCH_SUGGESTIONS } from '../utils/searchSynonyms';
 import { radii, spacing } from '../theme/colors';
 
 type ExplorerMode = 'services' | 'guides' | 'tutorials';
@@ -34,30 +36,20 @@ export const ServicesScreen: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(GOVERNMENT_SERVICES[0].id);
 
   const filteredServices = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return GOVERNMENT_SERVICES.filter((srv) => {
       const matchesCat = selectedServiceCat === 'all' || srv.category === selectedServiceCat;
-      const matchesQuery =
-        !q ||
-        srv.title[language].toLowerCase().includes(q) ||
-        srv.summary[language].toLowerCase().includes(q) ||
-        srv.title.en.toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
+      const text = `${srv.title.en} ${srv.title.ta} ${srv.title.hi} ${srv.summary.en} ${srv.summary.ta} ${srv.category}`;
+      return matchesCat && matchesSmartSearch(searchQuery, text);
     });
-  }, [language, searchQuery, selectedServiceCat]);
+  }, [searchQuery, selectedServiceCat]);
 
   const filteredGuides = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return PANCHAYAT_GUIDES.filter((guide) => {
       const matchesCat = selectedGuideCat === 'all' || guide.category === selectedGuideCat;
-      const matchesQuery =
-        !q ||
-        guide.title[language].toLowerCase().includes(q) ||
-        guide.summary[language].toLowerCase().includes(q) ||
-        guide.title.en.toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
+      const text = `${guide.title.en} ${guide.title.ta} ${guide.title.hi} ${guide.summary.en} ${guide.summary.ta} ${guide.category}`;
+      return matchesCat && matchesSmartSearch(searchQuery, text);
     });
-  }, [language, searchQuery, selectedGuideCat]);
+  }, [searchQuery, selectedGuideCat]);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
@@ -111,12 +103,28 @@ export const ServicesScreen: React.FC = () => {
         <AppInput
           placeholder={
             mode === 'services'
-              ? 'Search certificate, patta, pension, PMAY...'
-              : 'Search tax, water, MGNREGA, sanitation...'
+              ? 'Search certificate, patta, pension, குடிநீர்...'
+              : 'Search tax, water, MGNREGA, குடிநீர்...'
           }
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
+
+        {!searchQuery.trim() ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+            {SEARCH_SUGGESTIONS.map((s) => (
+              <TouchableOpacity
+                key={s}
+                onPress={() => setSearchQuery(s)}
+                style={[styles.chip, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              >
+                <Text style={{ color: colors.primary, fontWeight: '600', fontSize: 12 }}>
+                  {s}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        ) : null}
 
         {mode === 'services' ? (
           <>
