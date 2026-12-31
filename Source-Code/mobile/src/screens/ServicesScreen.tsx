@@ -21,13 +21,14 @@ import { ServiceDetailCard } from '../components/ServiceDetailCard';
 import { TutorialCard } from '../components/TutorialCard';
 import { DocumentReadinessCard } from '../components/DocumentReadinessCard';
 import { LetterGeneratorPanel } from '../components/LetterGeneratorPanel';
+import { SchemeFinderPanel } from '../components/SchemeFinderPanel';
 import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
 import { READINESS_CHECKLISTS } from '../data/readinessChecklists';
 import { matchesSmartSearch } from '../utils/smartSearch';
 import { SEARCH_SUGGESTIONS } from '../utils/searchSynonyms';
 import { radii, spacing } from '../theme/colors';
 
-type ExplorerMode = 'services' | 'guides' | 'tutorials' | 'readiness' | 'letters';
+type ExplorerMode = 'services' | 'schemes' | 'guides' | 'tutorials' | 'readiness' | 'letters';
 
 export const ServicesScreen: React.FC = () => {
   const { colors } = useTheme();
@@ -71,6 +72,17 @@ export const ServicesScreen: React.FC = () => {
           >
             <Text style={{ color: mode === 'services' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
               Gov Services
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setMode('schemes')}
+            style={[
+              styles.segmentBtn,
+              mode === 'schemes' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'schemes' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 11 }}>
+              Schemes
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -185,6 +197,8 @@ export const ServicesScreen: React.FC = () => {
               />
             ))}
           </>
+        ) : mode === 'schemes' ? (
+          <SchemeFinderPanel />
         ) : mode === 'letters' ? (
           <LetterGeneratorPanel />
         ) : mode === 'readiness' ? (
