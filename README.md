@@ -50,6 +50,42 @@
 
 ## 5. Technical Flow
 
+```mermaid
+flowchart TD
+    A["App Launch (main.dart)"] --> B["Load Preferences (AccessibilityController)"]
+    B --> C["MaterialApp + Theme (Light / Dark / High Contrast)"]
+    C --> D["Bottom NavigationBar (6 Tabs)"]
+
+    D --> D1["Home Dashboard"]
+    D --> D2["Rainwater Calculator"]
+    D --> D3["Document Scanner"]
+    D --> D4["Issue Reporting"]
+    D --> D5["Application Tracking"]
+    D --> D6["Guide"]
+
+    D1 --> E1["Office Finder"]
+    D1 --> E2["Village Development & Gram Sabha"]
+    D1 --> E3["Citizen Learning Academy"]
+    D1 --> E4["Offline & Family Mode"]
+    D1 --> E5["Accessibility & Performance"]
+    D1 --> E6["Admin Dashboard (PIN Gate)"]
+    D1 --> E7["Smart Service Journey"]
+
+    D3 --> F["OCR & Rule-Based Classification"]
+    D4 --> G["Generate GRM-YYYYMMDD-XXXX + GPS"]
+    D5 --> H["Timeliness & Verified vs Local Status"]
+    E7 --> I["Readiness Score & Duplicate Check"]
+
+    F --> J["Local Storage (SharedPreferences)"]
+    G --> J
+    H --> J
+    E4 --> J
+
+    J --> K["Optional Backend Sync (REST API)"]
+    K --> L["Express + MongoDB (JWT & RBAC)"]
+    L --> M["Authorized Gateways: AI, Maps, DigiLocker, BHASHINI"]
+```
+
 1. **App Launch & Theme Initialization:** `main.dart` launches `RainWaterApp` (`lib/app.dart`), which loads persisted preferences via `AccessibilityController` (text scale, high contrast, low-end mode, data saver, screen reader labels) and wraps the `MaterialApp` in `AnimatedBuilder` + `MediaQuery`.
 2. **Navigation & Dashboard Entry:** The user navigates through the 6-tab bottom `NavigationBar` (`IndexedStack` preserves tab state) or opens secondary feature screens (`OfficeFinderScreen`, `VillageDevelopmentScreen`, `LearningAcademyScreen`, `OfflineFamilyScreen`, `AccessibilitySettingsScreen`, `AdminDashboardScreen`, `SmartJourneyScreen`) from `DashboardScreen`.
 3. **Local Data & Offline Persistence:** Feature services (`DocumentScannerService`, `IssueReportingService`, `TrackingService`, `VillageDevelopmentService`, `AcademyService`, `OfflineFamilyService`) read/write JSON-serialized records to device storage via `SharedPreferences`. Draft complaints, checklists, saved schemes, and family profiles remain usable without internet connectivity.
