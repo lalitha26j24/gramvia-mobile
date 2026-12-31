@@ -22,8 +22,6 @@
 ---
 
 ## 3. Application Features
-
-- **Rainwater Calculator & Planner:** Estimate rainwater collection potential and browse calculation history and reference guides.
 - **Smart Document Scanner:** Camera scan frame overlay with flash and auto edge-detection toggles, OCR text extraction, rule-based document classification (`ID Card`, `Receipt`, `Certificate`, `Invoice`, `Letter`, `Other`) with confidence scores, editable preview modal, search/category/folder filtering, and encrypted local storage via `SharedPreferences`.
 - **Village Issue Reporting:** Submit civic complaints across **Roads**, **Water**, **Drainage**, **Streetlights**, **Garbage**, and **Infrastructure** with photo attachment metadata, ward selection, simulated GPS coordinates, auto-generated `GRM-YYYYMMDD-XXXX` reference IDs, filtering, and status advancement.
 - **Application Tracking:** Personal activity history, complaint/application status timelines, follow-up date pickers, reminders, timeliness indicators (`On Track`, `Due Soon`, `Overdue`, `Completed`), notification alerts, and explicit **Verified Official** vs **Local Record** badges.
