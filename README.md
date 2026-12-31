@@ -1,6 +1,6 @@
-# Gramvia
+## 1. Application Name
 
-> **Your Village. Your Rights. Your Digital Guide.**
+**Gramvia** — *Your Village. Your Rights. Your Digital Guide.*
 
 **Tech Stack:**
 - **Mobile Frontend:** Flutter (Dart `^3.14.3`), Material 3 (`material_ui`), `shared_preferences`
@@ -10,7 +10,7 @@
 
 ---
 
-## 2. App Details & Application ID
+## 2. Application ID
 
 - **Application ID / Namespace:** `com.example.rainwater_calculator` (configured in `Source-Code/android/app/build.gradle.kts`)
 - **Package Name:** `rainwater_calculator` (configured in `Source-Code/pubspec.yaml`)
