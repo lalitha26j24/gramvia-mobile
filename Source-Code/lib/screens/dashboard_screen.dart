@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'learning_academy_screen.dart';
 import 'office_finder_screen.dart';
+import 'offline_family_screen.dart';
 import 'village_development_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -110,6 +111,23 @@ class DashboardScreen extends StatelessWidget {
               ),
               title: const Text('Citizen Learning Academy', style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: const Text('Rights, safety, quizzes, UMANG, e-Sevai, DigiLocker & more'),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const OfflineFamilyScreen(),
+                ),
+              ),
+              leading: CircleAvatar(
+                backgroundColor: colors.primaryContainer,
+                child: Icon(Icons.offline_pin_outlined, color: colors.onPrimaryContainer),
+              ),
+              title: const Text('Offline & Family Mode', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Offline guides, schemes, drafts, sync & family profiles'),
               trailing: const Icon(Icons.chevron_right),
             ),
           ),
