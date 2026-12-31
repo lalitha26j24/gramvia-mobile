@@ -18,9 +18,11 @@ import { GuideCategory } from '../types/guides';
 import { GovServiceCategory } from '../types/governmentServices';
 import { AppBadge, AppCard, AppInput, ScreenHeader } from '../components';
 import { ServiceDetailCard } from '../components/ServiceDetailCard';
+import { TutorialCard } from '../components/TutorialCard';
+import { CITIZEN_TUTORIALS } from '../data/citizenTutorials';
 import { radii, spacing } from '../theme/colors';
 
-type ExplorerMode = 'services' | 'guides';
+type ExplorerMode = 'services' | 'guides' | 'tutorials';
 
 export const ServicesScreen: React.FC = () => {
   const { colors } = useTheme();
@@ -87,7 +89,21 @@ export const ServicesScreen: React.FC = () => {
             ]}
           >
             <Text style={{ color: mode === 'guides' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
-              Panchayat Guides
+              Guides
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              setMode('tutorials');
+              setExpandedId(CITIZEN_TUTORIALS[0].id);
+            }}
+            style={[
+              styles.segmentBtn,
+              mode === 'tutorials' && { backgroundColor: colors.primary },
+            ]}
+          >
+            <Text style={{ color: mode === 'tutorials' ? '#FFFFFF' : colors.text, fontWeight: '700', fontSize: 13 }}>
+              Tutorials
             </Text>
           </TouchableOpacity>
         </View>
@@ -133,6 +149,17 @@ export const ServicesScreen: React.FC = () => {
                 service={service}
                 expanded={expandedId === service.id}
                 onToggle={() => setExpandedId(expandedId === service.id ? null : service.id)}
+              />
+            ))}
+          </>
+        ) : mode === 'tutorials' ? (
+          <>
+            {CITIZEN_TUTORIALS.map((tutorial) => (
+              <TutorialCard
+                key={tutorial.id}
+                tutorial={tutorial}
+                expanded={expandedId === tutorial.id}
+                onToggle={() => setExpandedId(expandedId === tutorial.id ? null : tutorial.id)}
               />
             ))}
           </>
