@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { RootTabParamList } from '../types';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ServicesScreen } from '../screens/ServicesScreen';
+import { AIAssistantScreen } from '../screens/AIAssistantScreen';
 import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 
@@ -48,18 +49,7 @@ export const AppNavigator: React.FC = () => {
     >
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: t.tabs.home }} />
       <Tab.Screen name="Services" component={ServicesScreen} options={{ title: t.tabs.services }} />
-      <Tab.Screen
-        name="AIAssistant"
-        options={{ title: t.tabs.aiAssistant }}
-      >
-        {() => (
-          <PlaceholderScreen
-            title={t.aiAssistant.title}
-            subtitle={t.aiAssistant.subtitle}
-            icon="sparkles-outline"
-          />
-        )}
-      </Tab.Screen>
+      <Tab.Screen name="AIAssistant" component={AIAssistantScreen} options={{ title: t.tabs.aiAssistant }} />
       <Tab.Screen
         name="ReportIssues"
         options={{ title: t.tabs.reportIssues }}
