@@ -25,3 +25,8 @@ npm run dev
 - `GET /api/integrations/maps/directions?lat=&lng=` — Map directions URL builder
 - `GET /api/integrations/digilocker/status` — Authorized DigiLocker status
 - `POST /api/integrations/bhashini/translate` — Authorized BHASHINI gateway
+
+## Tests
+```bash
+node --test test/api.test.js
+```
